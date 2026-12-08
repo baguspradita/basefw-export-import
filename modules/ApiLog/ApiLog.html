@@ -1,0 +1,41 @@
+<div class="{{module_id_class}} api-log-view">
+    <div class="api-log-header">
+        <div>
+            <h4 class="mb-1">API Log</h4>
+            <small>Monitoring akses endpoint API, status response, IP client, dan durasi request.</small>
+        </div>
+        <div class="api-log-actions">
+            <button type="button" class="btn btn-label-primary refresh-log"><i class="bx bx-refresh"></i> Refresh</button>
+        </div>
+    </div>
+
+    <div class="api-log-summary">
+        <div class="summary-box summary-primary"><strong class="total-request">0</strong><span>Request 24 jam</span></div>
+        <div class="summary-box summary-success"><strong class="total-success">0</strong><span>Success</span></div>
+        <div class="summary-box summary-danger"><strong class="total-error">0</strong><span>Error</span></div>
+        <div class="summary-box summary-info"><strong class="avg-duration">0</strong><span>Rata-rata ms</span></div>
+    </div>
+
+    <div class="api-log-filter">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bx bx-search"></i></span>
+            <input type="text" class="form-control search-log" placeholder="Cari route, client, IP, atau status...">
+        </div>
+    </div>
+
+    <div class="table-responsive text-nowrap">
+        <table id="table_api_log_list" class="table table-hover table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th style="width: 48px" class="text-center">No</th>
+                    <th>Waktu &amp; Client</th>
+                    <th>Endpoint &amp; IP</th>
+                    <th class="text-center" style="width: 120px">Status Response</th>
+                    <th class="text-center" style="width: 100px">Durasi</th>
+                    <th>User Agent</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>

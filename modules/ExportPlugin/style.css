@@ -1,0 +1,230 @@
+.export-plugin-view .module-files-list {
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+.export-plugin-view .file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid #e7e7e8;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.export-plugin-view .file-item:last-child {
+    margin-bottom: 0;
+}
+
+.export-plugin-view .file-item .file-path {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    color: #566a7f;
+    word-break: break-all;
+}
+
+.export-plugin-view .tables-checklist-container {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.export-plugin-view .table-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: 6px;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
+}
+
+.export-plugin-view .table-item:hover {
+    background-color: #f5f5f9;
+    border-color: #696cff;
+}
+
+.export-plugin-view .table-item.is-detected {
+    background-color: #f0f4ff;
+    border-color: #c7d2fe;
+}
+
+.export-plugin-view .table-item.is-detected:hover {
+    background-color: #e6edff;
+}
+
+.export-plugin-view .table-item.is-selected {
+    background-color: #f2f3ff;
+    border-color: #696cff;
+    box-shadow: 0 1px 3px rgba(105, 108, 255, 0.12);
+}
+
+.export-plugin-view .table-item.is-selected:hover {
+    background-color: #e8eaff;
+    border-color: #5f61e6;
+}
+
+.export-plugin-view .table-item.is-detected.is-selected {
+    background-color: #edf1ff;
+    border-color: #696cff;
+}
+
+.export-plugin-view .table-preset-group .btn {
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+}
+
+.export-plugin-view .table-preset-group .btn-select-all-tables.active {
+    background-color: #696cff !important;
+    border-color: #696cff !important;
+    color: #fff !important;
+    box-shadow: 0 2px 4px rgba(105, 108, 255, 0.4);
+}
+
+.export-plugin-view .table-preset-group .btn-select-detected-tables.active {
+    background-color: #03c3ec !important;
+    border-color: #03c3ec !important;
+    color: #fff !important;
+    box-shadow: 0 2px 4px rgba(3, 195, 236, 0.4);
+}
+
+.export-plugin-view .table-preset-group .btn-clear-tables.active {
+    background-color: #8592a3 !important;
+    border-color: #8592a3 !important;
+    color: #fff !important;
+    box-shadow: 0 2px 4px rgba(133, 146, 163, 0.4);
+}
+
+.export-plugin-view .table-item .form-check {
+    margin-bottom: 0;
+}
+
+.export-plugin-view .table-item .form-check-input {
+    cursor: pointer;
+}
+
+.export-plugin-view .table-item .table-name {
+    font-weight: 500;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88rem;
+    margin-left: 8px;
+    color: #566a7f;
+}
+
+.export-plugin-view .table-meta-badges {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+
+.export-plugin-view .toast-placement-ex {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    min-width: 320px;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+.export-plugin-view .cursor-pointer {
+    cursor: pointer;
+}
+
+/* Checklist Modul */
+.export-plugin-view .modules-checklist-container {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+    background-color: #fafbfe;
+    border: 1px solid #d9dee3;
+    border-radius: 6px;
+}
+
+.export-plugin-view .module-item-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    margin-bottom: 5px;
+    background-color: #fff;
+    border: 1px solid #e7e7e8;
+    border-radius: 6px;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
+}
+
+.export-plugin-view .module-item-checkbox:last-child {
+    margin-bottom: 0;
+}
+
+.export-plugin-view .module-item-checkbox:hover {
+    background-color: #f5f5f9;
+    border-color: #696cff;
+}
+
+.export-plugin-view .module-item-checkbox.is-selected {
+    background-color: #f2f3ff;
+    border-color: #696cff;
+    box-shadow: 0 1px 3px rgba(105, 108, 255, 0.12);
+}
+
+.export-plugin-view .module-item-checkbox.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #fcfcfc;
+}
+
+.export-plugin-view .module-item-checkbox .form-check-input {
+    cursor: pointer;
+}
+
+.export-plugin-view .module-item-checkbox .module-name {
+    font-size: 0.88rem;
+    color: #566a7f;
+}
+
+.export-plugin-view .module-meta-badges {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.export-plugin-view .selected-modules-chips {
+    min-height: 28px;
+}
+
+.export-plugin-view .module-badge-chip {
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 3px 8px;
+    background-color: #e8eaff;
+    color: #696cff;
+    border: 1px solid #c7d2fe;
+    display: inline-flex;
+    align-items: center;
+}
+
+.export-plugin-view .module-badge-chip .btn-remove-chip {
+    font-size: 1rem;
+    margin-left: 4px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.export-plugin-view .module-badge-chip .btn-remove-chip:hover {
+    opacity: 1;
+    color: #ff3e1d;
+}
+
+.export-plugin-view .file-item .file-module-badge {
+    font-size: 0.72rem;
+    margin-right: 6px;
+}

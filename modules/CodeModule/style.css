@@ -1,0 +1,256 @@
+.code-module {
+    position: relative;
+}
+
+/* Card Header & Toolbar */
+.code-module .card-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #d9dee3;
+}
+
+.code-module-toolbar .input-group {
+    width: 260px;
+    max-width: 100%;
+}
+
+.code-module-toolbar .input-group .input-group-text {
+    background-color: #f5f5f9;
+    border-color: #d9dee3;
+    color: #697a8d;
+}
+
+.code-module-toolbar .input-group .form-control {
+    border-color: #d9dee3;
+}
+
+.code-module-toolbar .input-group .form-control:focus {
+    border-color: #696cff;
+    box-shadow: none;
+}
+
+.code-module-toolbar .input-group:focus-within {
+    box-shadow: 0 0 0 0.2rem rgba(105, 108, 255, 0.15);
+    border-radius: 0.375rem;
+}
+
+.code-module-toolbar .input-group:focus-within .input-group-text {
+    border-color: #696cff;
+}
+
+/* Card Body & Table Layout */
+.code-module .card-body {
+    padding: 0;
+}
+
+.code-module .dataTables_wrapper .table {
+    margin-bottom: 0 !important;
+}
+
+.code-module .table > :not(caption) > * > * {
+    padding: 0.625rem 1.25rem;
+    vertical-align: middle;
+}
+
+.code-module .table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: #566a7f;
+    background-color: #f5f5f9;
+    border-top: 1px solid #d9dee3;
+    border-bottom: 1px solid #d9dee3;
+    white-space: nowrap;
+}
+
+.code-module .table tbody td {
+    font-size: 0.8125rem;
+    color: #697a8d;
+    border-bottom: 1px solid #f0f2f4;
+}
+
+/* Table Row State & Selection */
+.code-module #table_modules tbody tr {
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.code-module #table_modules tbody tr.selected,
+.code-module #table_modules tbody tr.table-primary {
+    background-color: rgba(105, 108, 255, 0.12) !important;
+}
+
+.code-module #table_modules tbody tr.selected:hover,
+.code-module #table_modules tbody tr.table-primary:hover {
+    background-color: rgba(105, 108, 255, 0.18) !important;
+}
+
+.code-module #table_modules tbody tr.selected td,
+.code-module #table_modules tbody tr.table-primary td {
+    background-color: transparent !important;
+}
+
+.code-module #table_actions tbody tr:hover,
+.code-module #table_modules tbody tr:hover {
+    background-color: #f8f8ff;
+}
+
+/* Action button in table */
+.code-module .btn-xs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 0.75rem;
+    border-radius: 0.375rem;
+}
+
+.code-module .btn-xs i {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+/* DataTables Length dropdown */
+.code-module .dataTables_length label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    font-size: 0.8125rem;
+    color: #697a8d;
+}
+
+.code-module .dataTables_length select {
+    display: inline-block;
+    width: auto !important;
+    min-width: 4.5rem;
+    font-size: 0.8125rem;
+    padding: 0.35rem 1.8rem 0.35rem 0.65rem;
+    color: #697a8d;
+    background-color: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: 0.375rem;
+}
+
+/* DataTables Info */
+.code-module .dataTables_info {
+    font-size: 0.8125rem;
+    color: #697a8d;
+    padding: 0;
+    margin: 0;
+}
+
+/* DataTables Pagination Sneat Style */
+.code-module .dataTables_paginate {
+    margin: 0;
+    padding: 0;
+}
+
+.code-module .dataTables_paginate ul.pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0;
+    gap: 3px;
+    list-style: none;
+}
+
+.code-module .dataTables_wrapper .dataTables_paginate ul.pagination li.paginate_button {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.code-module .dataTables_paginate .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    color: #697a8d;
+    background-color: #f0f2f4;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+
+.code-module .dataTables_paginate .page-link:hover {
+    color: #696cff;
+    background-color: rgba(105, 108, 255, 0.16);
+    border-color: transparent;
+}
+
+.code-module .dataTables_paginate .page-item.active .page-link,
+.code-module .dataTables_paginate li.active .page-link,
+.code-module .dataTables_paginate .page-link.current {
+    color: #fff !important;
+    background-color: #696cff !important;
+    border-color: #696cff !important;
+    box-shadow: 0 0.125rem 0.25rem rgba(105, 108, 255, 0.4) !important;
+}
+
+.code-module .dataTables_paginate .page-item.disabled .page-link,
+.code-module .dataTables_paginate li.disabled .page-link {
+    color: #b4bdc6 !important;
+    background-color: #f7f8f9 !important;
+    border-color: transparent !important;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none !important;
+}
+
+.code-module .dataTables_paginate .page-link i,
+.code-module .dataTables_paginate .page-link .bx {
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Loading Overlay */
+.code-module .overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    z-index: 5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .code-module .dataTables_length {
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    .code-module .dataTables_length label {
+        justify-content: center;
+    }
+    .code-module .dataTables_info {
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    .code-module .dataTables_paginate {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .code-module-toolbar,
+    .code-module-toolbar .input-group {
+        width: 100%;
+    }
+}
+

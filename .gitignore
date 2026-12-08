@@ -1,0 +1,61 @@
+# Local environment
+lib/server/config.localhost.php
+*.local.php
+.env
+.env.*
+
+# Personal / developer documentation & worklogs
+PROJECT_WORKLOG_LINKEDIN.md
+PROJECT_WORKING_LINKEDIN.md
+*WORKLOG*.md
+*_WORKLOG.md
+
+# Runtime/user generated files
+upload/*
+!upload/.gitkeep
+logs/
+log/
+cache/
+tmp/
+temp/
+*.log
+error_log
+php_error.log
+
+# Temporary / generated documents
+*.pdf
+docs/*.py
+docs/*.html
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Dependency/cache folders
+/node_modules/
+/vendor/
+composer.phar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build/test artifacts
+coverage/
+dist/
+build/
+
+# Database dumps generated ad-hoc & archives
+*.sql.bak
+*.dump
+*.backup
+*.sql.gz
+*.sql.zip
+
+# Plugin export archives
+plugin_*.zip
+storage/plugins/export/*.zip

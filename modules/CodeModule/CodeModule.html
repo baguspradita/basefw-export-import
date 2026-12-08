@@ -1,0 +1,205 @@
+<div class="{{module_id_class}} code-module">
+    <div class="row g-4">
+        <!-- Master: Daftar Modules -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h5 class="mb-0">Code Module</h5>
+                        <small class="text-muted">Kelola daftar module aplikasi dan status tampil di menu.</small>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 code-module-toolbar">
+                        <button type="button" class="btn btn-sm btn-primary btn-add-module">
+                            <i class="bx bx-plus me-1"></i>
+                            <span>Tambah Modul</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-label-secondary btn-refresh-modules">
+                            <i class="bx bx-refresh me-1"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" name="table_search" class="form-control search-module" placeholder="Filter module" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <table id="table_modules" class="table table-hover table-striped" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">No</th>
+                                <th style="width: 70px" class="text-center">Aksi</th>
+                                <th>ID Modul</th>
+                                <th>Kode Modul</th>
+                                <th>Nama Modul</th>
+                                <th>Menu</th>
+                                <th>Deskripsi</th>
+                                <th class="text-center">Aktif</th>
+                                <th class="text-center">On Menu</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail: Daftar Actions -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h5 class="mb-0 card-title-action">Aksi Module</h5>
+                        <small class="text-muted card-subtitle-action">Klik salah satu module untuk menampilkan dan mengelola daftar action.</small>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 code-module-toolbar">
+                        <button type="button" class="btn btn-sm btn-primary btn-add-action">
+                            <i class="bx bx-plus me-1"></i>
+                            <span>Tambah Aksi</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-label-secondary btn-refresh-actions">
+                            <i class="bx bx-refresh me-1"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" name="table_search" class="form-control search-action" placeholder="Filter aksi" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <table id="table_actions" class="table table-hover table-striped" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px" class="text-center">No</th>
+                                <th style="width: 70px" class="text-center">Aksi</th>
+                                <th>Action ID</th>
+                                <th>Option</th>
+                                <th>Action Method</th>
+                                <th>Deskripsi</th>
+                                <th class="text-center">Log</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Modul -->
+    <div class="modal fade" id="modal_code_module" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="form_code_module">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modal_code_module_title">Tambah Modul</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label" for="module_id_input">ID Modul</label>
+                            <input type="text" class="form-control" id="module_id_input" name="module_id" placeholder="contoh: code-module" required>
+                            <div class="form-text">Lowercase dan pemisah tanda strip (-).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="module_class_input">Kode Modul (Class)</label>
+                            <input type="text" class="form-control" id="module_class_input" name="module" placeholder="contoh: CodeModule" required>
+                            <div class="form-text">Format CamelCase huruf saja (a-zA-Z).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="module_name_input">Nama Modul</label>
+                            <input type="text" class="form-control" id="module_name_input" name="name" placeholder="contoh: Code Module" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="module_desc_input">Deskripsi</label>
+                            <textarea class="form-control" id="module_desc_input" name="description" rows="2" placeholder="Deskripsi modul"></textarea>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="module_menu_input">Folder Menu</label>
+                                <input type="text" class="form-control" id="module_menu_input" name="menu" placeholder="contoh: Pengaturan">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="module_icon_input">Icon</label>
+                                <input type="text" class="form-control" id="module_icon_input" name="icon" placeholder="bx-cube">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="module_iconcls_input">Icon Class</label>
+                                <input type="text" class="form-control" id="module_iconcls_input" name="iconcls" placeholder="text-primary">
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="module_active_input" name="active" checked>
+                                    <label class="form-check-label" for="module_active_input">Aktif</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="module_onmenu_input" name="onmenu" checked>
+                                    <label class="form-check-label" for="module_onmenu_input">On Menu</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Action -->
+    <div class="modal fade" id="modal_code_action" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="form_code_action">
+                    <input type="hidden" id="action_module_id_input" name="module_id">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modal_code_action_title">Tambah Aksi</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label" for="action_id_input">Action ID</label>
+                            <input type="text" class="form-control" id="action_id_input" name="action_id" placeholder="contoh: module_list" required>
+                            <div class="form-text">Format huruf abjad dengan pemisah underscore (_).</div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="action_option_input">Option</label>
+                                <input type="text" class="form-control" id="action_option_input" name="option" placeholder="contoh: module" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="action_method_input">Action Method</label>
+                                <input type="text" class="form-control" id="action_method_input" name="action" placeholder="contoh: list" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="action_desc_input">Deskripsi</label>
+                            <textarea class="form-control" id="action_desc_input" name="description" rows="2" placeholder="Deskripsi aksi"></textarea>
+                        </div>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" id="action_log_input" name="log" checked>
+                            <label class="form-check-label" for="action_log_input">Catat Log Aktivitas</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>

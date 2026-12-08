@@ -1,0 +1,125 @@
+<style>
+    .generated-crud .card-header {
+        gap: 1rem;
+    }
+
+    .generated-crud .table th {
+        color: #566a7f;
+        background: #f5f5f9;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .generated-crud .table td {
+        vertical-align: middle;
+    }
+
+    .generated-crud .dt-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.5rem;
+    }
+
+    .generated-crud .dt-toolbar-actions .btn {
+        margin: 0 !important;
+        min-height: 32px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .dataTables_length label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .generated-crud .dataTables_length select {
+        width: auto;
+        min-width: 82px;
+        display: inline-block;
+        color: #566a7f;
+        background-color: #fff;
+    }
+
+    .generated-crud .dt-export-menu .dropdown-toggle {
+        min-height: 32px;
+    }
+
+    .generated-crud .dt-export-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.875rem;
+    }
+
+    .generated-crud .btn-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .btn-xs i {
+        font-size: 1rem;
+    }
+
+    .generated-crud .modal-body .form-group {
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="{{module_id_class}} generated-crud">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0"><!--judul-module--></h5>
+                <small class="text-muted">Kelola data modul.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive text-nowrap">
+                <table id="datatable_fixed_column" class="table table-hover table-striped" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th data-class="expand">No</th>
+                            <th data-class="expand" style="width:120px">Aksi</th>
+                            <!--th-tabel-->
+                        </tr>
+                    </thead>
+                    <tbody id="bodiku"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    <div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_input">
+                    <div class="modal-body">
+                        <!--form-input-field-->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btSimpan btn btn-primary">Simpan</button>
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="{{module_id_class}} login-lock-view">
+    <div class="login-lock-header">
+        <div>
+            <h4 class="mb-1">Login Lock</h4>
+            <small>Membuka blokir login sementara akibat salah password berulang.</small>
+        </div>
+        <div class="login-lock-actions">
+            <button type="button" class="btn btn-label-primary refresh-lock">
+                <i class="bx bx-refresh"></i> Refresh
+            </button>
+            <button type="button" class="btn btn-label-danger clear-expired-lock">
+                <i class="bx bx-trash"></i> Clear Expired
+            </button>
+        </div>
+    </div>
+
+    <div class="login-lock-summary">
+        <div class="summary-box summary-danger">
+            <strong class="locked-count">0</strong>
+            <span>Terkunci</span>
+        </div>
+        <div class="summary-box summary-warning">
+            <strong class="warning-count">0</strong>
+            <span>Belum terkunci</span>
+        </div>
+        <div class="summary-box">
+            <strong class="max-failed">3</strong>
+            <span>Maks gagal</span>
+        </div>
+        <div class="summary-box">
+            <strong class="lock-minutes">15</strong>
+            <span>Menit tunggu</span>
+        </div>
+    </div>
+
+    <div class="login-lock-filter">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bx bx-search"></i></span>
+            <input type="text" class="form-control search-lock" placeholder="Cari username, IP, atau browser...">
+        </div>
+    </div>
+
+    <div class="table-responsive text-nowrap">
+        <table id="table_login_lock" class="table table-hover table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th style="width: 48px" class="text-center">No</th>
+                    <th style="width: 130px" class="text-center">Status</th>
+                    <th>IP / User / Device</th>
+                    <th>Waktu Percobaan</th>
+                    <th style="width: 100px" class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>

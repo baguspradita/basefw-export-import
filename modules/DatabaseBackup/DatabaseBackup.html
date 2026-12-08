@@ -1,0 +1,63 @@
+<div class="{{module_id_class}} database-backup-view">
+    <div class="database-backup-header">
+        <div>
+            <h4 class="mb-1">Backup Database</h4>
+            <small>Backup database full/custom, download hasil kompresi, dan bersihkan file backup lama.</small>
+        </div>
+        <div class="database-backup-actions">
+            <button type="button" class="btn btn-label-primary refresh-backup"><i class="bx bx-refresh"></i> Refresh</button>
+            <button type="button" class="btn btn-primary run-full-backup"><i class="bx bx-data"></i> Full Backup</button>
+            <button type="button" class="btn btn-label-info run-custom-backup"><i class="bx bx-list-check"></i> Custom Backup</button>
+            <button type="button" class="btn btn-label-danger clean-backup"><i class="bx bx-trash"></i> Clean Data</button>
+        </div>
+    </div>
+
+    <div class="alert alert-info backup-status d-none"></div>
+
+    <div class="card">
+        <div class="card-body">
+            <table id="datatable_backup_database" class="table table-hover table-striped" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Hari / Tanggal / Jam</th>
+                        <th>Nama File</th>
+                        <th>Ukuran</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade backup-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Custom Backup</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Keterangan</label>
+                        <input type="text" class="form-control backup-description" placeholder="Contoh: backup sebelum update versi">
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <label class="form-label mb-0">Pilih Table</label>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-label-primary select-all-table">Pilih Semua</button>
+                            <button type="button" class="btn btn-sm btn-label-secondary clear-table">Kosongkan</button>
+                        </div>
+                    </div>
+                    <div class="table-check-list"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary process-custom-backup"><i class="bx bx-save"></i> Proses Backup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

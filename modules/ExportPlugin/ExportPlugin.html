@@ -1,0 +1,212 @@
+<div class="{{module_id_class}} export-plugin-view">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+        <div>
+            <h4 class="fw-bold mb-1"><i class="bx bx-package text-primary me-2"></i>Export Plugin</h4>
+            <span class="text-muted">Kemas dan ekspor modul framework menjadi paket plugin ZIP mandiri beserta skema database dan registrasi menu.</span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-label-secondary btn-refresh">
+                <i class="bx bx-refresh me-1"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="alert alert-dismissible d-none alert-feedback mb-4 shadow-sm" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="alert-icon bx bx-info-circle fs-4 me-2"></i>
+            <div class="feedback-message flex-grow-1"></div>
+        </div>
+        <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+
+    <form class="form-export-plugin" onsubmit="return false;">
+        <div class="row g-4">
+            <!-- Kolom Kiri: Modul & Metadata -->
+            <div class="col-lg-6 col-12">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header border-bottom bg-transparent py-3">
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-label-primary rounded p-2 me-2">
+                                <i class="bx bx-slider-alt fs-5"></i>
+                            </span>
+                            <div>
+                                <h5 class="mb-0">1. Pilih Modul & Metadata</h5>
+                                <small class="text-muted">Tentukan modul sumber dan informasi identitas plugin.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body pt-3">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Pilih Modul <span class="text-danger">*</span></label>
+
+                            <!-- Toolbar Modul -->
+                            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                                <div class="btn-group btn-group-sm module-preset-group" role="group" aria-label="Preset Pilihan Modul">
+                                    <button type="button" class="btn btn-outline-primary btn-select-all-modules">
+                                        <i class="bx bx-check-square me-1"></i>Pilih Semua
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-clear-modules">
+                                        <i class="bx bx-x me-1"></i>Kosongkan
+                                    </button>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-muted small">
+                                        Dipilih: <strong class="text-primary selected-module-count">0</strong> modul
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Info Modul Add-on -->
+                            <div class="mb-2">
+                                <small class="text-muted"><i class="bx bx-info-circle me-1"></i>Hanya menampilkan modul add-on (modul inti bawaan BaseFW dikecualikan secara otomatis).</small>
+                            </div>
+
+                            <!-- Filter Modul -->
+                            <div class="input-group input-group-sm mb-2">
+                                <span class="input-group-text"><i class="bx bx-search"></i></span>
+                                <input type="text" class="form-control form-control-sm filter-module-input" placeholder="Cari nama atau kode modul...">
+                            </div>
+
+                            <!-- Wadah Checklist Modul -->
+                            <div class="modules-checklist-container p-2 mb-2">
+                                <div class="text-center py-3 text-muted fst-italic">Memuat daftar modul...</div>
+                            </div>
+
+                            <!-- Wadah Chip Modul Terpilih -->
+                            <div class="selected-modules-chips d-flex flex-wrap gap-1 mb-2"></div>
+                            <div class="form-text">Pilih satu atau lebih modul lokal untuk dikemas menjadi paket plugin ZIP.</div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Plugin ID <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control input-plugin-id" placeholder="misal: user-management" required>
+                                <div class="form-text">Identifier unik (huruf kecil, minus, garis bawah).</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-semibold">Nama Plugin <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control input-plugin-name" placeholder="misal: User Management" required>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Target Menu</label>
+                            <input type="text" class="form-control input-target-menu" placeholder="misal: 030;Administrator/">
+                            <div class="form-text">Hierarki menu aplikasi tujuan (contoh: <code>030;Administrator/</code>).</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Deskripsi Plugin</label>
+                            <textarea class="form-control input-plugin-desc" rows="2" placeholder="Keterangan singkat tentang fungsionalitas plugin..."></textarea>
+                        </div>
+
+                        <!-- Daftar File Modul -->
+                        <div class="border rounded p-3 bg-light-subtle">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-semibold text-dark">
+                                    <i class="bx bx-folder me-1 text-primary"></i> Berkas Modul
+                                </span>
+                                <span class="badge bg-label-primary file-count-badge">0 file</span>
+                            </div>
+                            <div class="module-files-list">
+                                <p class="text-muted small mb-0 fst-italic">Pilih modul di atas untuk melihat berkas terkait.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Database Tables Checklist -->
+            <div class="col-lg-6 col-12">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header border-bottom bg-transparent py-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-label-info rounded p-2 me-2">
+                                    <i class="bx bx-data fs-5"></i>
+                                </span>
+                                <div>
+                                    <h5 class="mb-0">2. Tabel Database Terkait</h5>
+                                    <small class="text-muted">Pilih tabel database yang menjadi dependensi modul ini.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body pt-3">
+                        <div class="alert alert-primary d-flex align-items-center p-2 mb-3" role="alert">
+                            <i class="bx bx-info-circle fs-4 me-2"></i>
+                            <div class="small">
+                                Sistem mengekspor struktur skema tabel (DDL murni) tanpa menyertakan baris data konten/bisnis. Data lama di database Anda tidak akan pernah terekspos.
+                            </div>
+                        </div>
+
+                        <!-- Toolbar Tabel -->
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                            <div class="btn-group btn-group-sm table-preset-group" role="group" aria-label="Preset Pilihan Tabel">
+                                <button type="button" class="btn btn-outline-primary btn-select-all-tables" data-preset="all">
+                                    <i class="bx bx-check-square me-1"></i>Pilih Semua
+                                </button>
+                                <button type="button" class="btn btn-outline-info btn-select-detected-tables" data-preset="detected">
+                                    <i class="bx bx-check-double me-1"></i>Pilih Terdeteksi
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-clear-tables" data-preset="none">
+                                    <i class="bx bx-x me-1"></i>Kosongkan
+                                </button>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-label-secondary selection-preset-badge">Kosong</span>
+                                <span class="text-muted small">
+                                    Dipilih: <strong class="text-primary selected-table-count">0</strong> / <span class="total-table-count">0</span> tabel
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Filter tabel -->
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" class="form-control filter-table-input" placeholder="Cari nama tabel...">
+                        </div>
+
+                        <!-- Checklist Tabel -->
+                        <div class="tables-checklist-container">
+                            <div class="text-center py-4 text-muted fst-italic">
+                                Memuat tabel database...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Bawah: Aksi Export -->
+            <div class="col-12">
+                <div class="card shadow-sm border-0 bg-primary-subtle text-primary">
+                    <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                        <div>
+                            <h5 class="text-primary fw-bold mb-1">Siap untuk Mengemas Paket?</h5>
+                            <span class="text-muted">Proses ini akan menghasilkan file manifest <code>plugin.json</code>, skrip instalasi SQL, dan arsip ZIP berstruktur plugin.</span>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-primary btn-lg shadow-sm btn-build-package">
+                                <i class="bx bx-package me-2"></i> Generate & Unduh Paket Plugin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Toast Notifikasi Floating Sneat -->
+    <div class="bs-toast toast toast-placement-ex m-3 fade bg-success top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+        <div class="toast-header text-white">
+            <i class="bx bx-check-circle me-2"></i>
+            <div class="me-auto fw-semibold">Ekspor Plugin Berhasil</div>
+            <small class="text-white-50">Baru saja</small>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-white export-toast-body">
+            Paket plugin berhasil dibuat dan file ZIP otomatis diunduh.
+        </div>
+    </div>
+</div>

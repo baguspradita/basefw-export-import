@@ -1,0 +1,269 @@
+<div class="{{module_id_class}} plugin-management-view">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+        <div>
+            <h4 class="fw-bold mb-1"><i class="bx bx-extension text-primary me-2"></i>Plugin Management</h4>
+            <span class="text-muted">Pasang, perbarui, aktifkan/nonaktifkan, dan kelola modul ekstensi sistem secara dinamis dan aman.</span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-label-secondary btn-refresh-plugins">
+                <i class="bx bx-refresh me-1"></i> Refresh
+            </button>
+            <button type="button" class="btn btn-primary btn-open-install-modal">
+                <i class="bx bx-plus-circle me-1"></i> Install Plugin Baru
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert Notifikasi -->
+    <div class="alert alert-dismissible d-none alert-plugin-feedback mb-4" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="bx bx-info-circle fs-4 me-2 alert-icon"></i>
+            <span class="feedback-msg"></span>
+        </div>
+        <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center justify-content-between p-3">
+                    <div>
+                        <span class="text-muted d-block mb-1">Total Plugin</span>
+                        <h3 class="mb-0 fw-bold stat-total-plugins">0</h3>
+                    </div>
+                    <div class="avatar bg-label-primary rounded p-2">
+                        <i class="bx bx-package fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center justify-content-between p-3">
+                    <div>
+                        <span class="text-muted d-block mb-1">Plugin Aktif</span>
+                        <h3 class="mb-0 fw-bold text-success stat-active-plugins">0</h3>
+                    </div>
+                    <div class="avatar bg-label-success rounded p-2">
+                        <i class="bx bx-check-circle fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center justify-content-between p-3">
+                    <div>
+                        <span class="text-muted d-block mb-1">Plugin Nonaktif</span>
+                        <h3 class="mb-0 fw-bold text-warning stat-inactive-plugins">0</h3>
+                    </div>
+                    <div class="avatar bg-label-warning rounded p-2">
+                        <i class="bx bx-pause-circle fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabel Plugin Terpasang -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header border-bottom bg-transparent d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 py-3">
+            <div class="d-flex align-items-center">
+                <span class="badge bg-label-primary rounded p-2 me-2">
+                    <i class="bx bx-list-ul fs-5"></i>
+                </span>
+                <div>
+                    <h5 class="mb-0">Daftar Plugin Terpasang</h5>
+                    <small class="text-muted">Modul ekstensi yang terdaftar di database <code>installed_plugins</code></small>
+                </div>
+            </div>
+        </div>
+        <div class="card-body pt-3">
+            <div class="table-responsive">
+                <table id="datatable_plugins" class="table table-hover table-striped align-middle" style="width:100%">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 48px;">No</th>
+                            <th>Plugin & Modul</th>
+                            <th>Menu Target & Tabel</th>
+                            <th>Pemasang & Waktu</th>
+                            <th style="width: 110px;" class="text-center">Status</th>
+                            <th style="width: 130px;" class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Install Plugin Baru -->
+    <div class="modal fade modal-install-plugin" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form class="form-install-plugin" enctype="multipart/form-data" onsubmit="return false;">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="bx bx-upload text-primary me-2"></i>Install Plugin Baru
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Alert Feedback Modal Install -->
+                        <div class="alert alert-dismissible d-none modal-install-feedback mb-3" role="alert">
+                            <div class="d-flex align-items-center">
+                                <i class="bx bx-error-circle fs-4 me-2 modal-feedback-icon"></i>
+                                <div class="modal-feedback-msg small"></div>
+                            </div>
+                            <button type="button" class="btn-close" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Dropzone Area -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="input_plugin_zip">Pilih Paket Plugin (.ZIP) <span class="text-danger">*</span></label>
+                            <div class="upload-dropzone p-4 text-center border-dashed rounded bg-light cursor-pointer">
+                                <i class="bx bx-cloud-upload fs-1 text-primary mb-2"></i>
+                                <div class="fw-semibold upload-file-name">Klik atau seret file .zip kemari</div>
+                                <small class="text-muted d-block mt-1">Mendukung paket plugin standar (<code>plugin.json</code>) maupun <strong>ZIP manual</strong> (folder modul atau file langsung di-zip).</small>
+                                <input type="file" id="input_plugin_zip" name="plugin_zip" class="d-none input-plugin-file" accept=".zip,application/zip,application/x-zip-compressed">
+                            </div>
+                        </div>
+
+                        <!-- Card Preview Paket -->
+                        <div class="plugin-package-preview card border shadow-none bg-light-subtle mb-3 d-none">
+                            <div class="card-body p-3">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar avatar-sm bg-label-primary rounded d-flex align-items-center justify-content-center p-2">
+                                            <i class="bx bx-package fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold preview-plugin-name">-</h6>
+                                            <small class="text-muted preview-plugin-meta">-</small>
+                                        </div>
+                                    </div>
+                                    <span class="preview-type-badge badge bg-label-primary">-</span>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2 border-top">
+                                    <div class="preview-data-status-wrapper">
+                                        <!-- Badge status data dimasukkan di sini via JS -->
+                                    </div>
+                                    <div class="preview-details-wrapper small text-muted">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spinner Inspeksi -->
+                        <div class="inspect-loading-wrapper d-none text-center py-2 mb-3">
+                            <span class="spinner-border spinner-border-sm text-primary me-2" role="status"></span>
+                            <span class="small text-muted">Memeriksa struktur & data dalam paket ZIP...</span>
+                        </div>
+
+                        <!-- Checkbox Overwrite -->
+                        <div class="form-check form-switch mb-3 p-2 bg-light-subtle rounded border">
+                            <input class="form-check-input ms-0 me-3 switch-overwrite" type="checkbox" id="checkOverwrite">
+                            <label class="form-check-label" for="checkOverwrite">
+                                <span class="fw-semibold">Izinkan Timpa (Overwrite)</span>
+                                <small class="text-muted d-block">Timpa file modul dan perbarui database jika plugin sudah terpasang sebelumnya.</small>
+                            </label>
+                        </div>
+
+                        <div class="alert alert-info py-2 px-3 small d-flex align-items-center">
+                            <i class="bx bx-shield-quarter fs-4 me-2"></i>
+                            <div>
+                                <strong>Smart Auto-Detect:</strong> Paket plugin standar maupun ZIP modul manual dideteksi dan diekstrak otomatis dengan proteksi Zip Slip, auto-registrasi database, dan transaksi atomik.
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar (saat upload) -->
+                        <div class="install-progress-wrapper d-none mb-2">
+                            <label class="form-label small fw-semibold">Menginstal plugin...</label>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-primary btn-submit-install">
+                            <i class="bx bx-check me-1"></i> Mulai Instalasi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Uninstall -->
+    <div class="modal fade modal-uninstall-plugin" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title text-white">
+                        <i class="bx bx-trash me-2"></i>Uninstall Plugin
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <p class="mb-3">
+                        Apakah Anda yakin ingin mencopot pemasangan plugin <strong class="uninstall-plugin-title text-danger"></strong>?
+                    </p>
+                    <div class="alert alert-warning py-2 small mb-3">
+                        Tindakan ini akan menghapus folder berkas modul dari server dan mencabut registrasi modul beserta izin hak aksesnya.
+                    </div>
+                    <div class="form-check p-2 bg-light rounded border">
+                        <input class="form-check-input ms-0 me-2 check-drop-tables" type="checkbox" id="checkDropTables">
+                        <label class="form-check-label fw-semibold text-danger" for="checkDropTables">
+                            Hapus juga tabel database milik modul ini (<span class="uninstall-tables-count">0</span> tabel)
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger btn-confirm-uninstall">
+                        <i class="bx bx-trash me-1"></i> Hapus & Uninstall Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Status Plugin (Aktif / Nonaktif) -->
+    <div class="modal fade modal-confirm-status" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title status-modal-title">
+                        <i class="bx bx-power-off me-2 status-modal-icon text-warning"></i>Konfirmasi Perubahan Status
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <p class="mb-0 status-confirm-message">
+                        Apakah Anda yakin ingin mengubah status plugin ini?
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary btn-submit-status-confirm">
+                        <i class="bx bx-check me-1"></i> Ya, Lanjutkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Floating Sneat -->
+    <div class="bs-toast toast toast-placement-ex m-3 fade bg-success top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+        <div class="toast-header text-white">
+            <i class="bx bx-check-circle me-2 toast-icon"></i>
+            <div class="me-auto fw-semibold toast-title">Notifikasi Plugin</div>
+            <small class="text-white-50">Baru saja</small>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-white plugin-toast-body"></div>
+    </div>
+</div>

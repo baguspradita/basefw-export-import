@@ -1,0 +1,49 @@
+.plugin-management-view .upload-dropzone {
+    border: 2px dashed #b4bdce;
+    background-color: #fafbfe;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    user-select: none;
+}
+
+.plugin-management-view .upload-dropzone * {
+    cursor: pointer;
+}
+
+.plugin-management-view .upload-dropzone:hover,
+.plugin-management-view .upload-dropzone.dragover {
+    border-color: #696cff;
+    background-color: #f2f4ff;
+}
+
+.plugin-management-view .cursor-pointer {
+    cursor: pointer;
+}
+
+.plugin-management-view .table td {
+    vertical-align: middle;
+}
+
+.plugin-management-view .plugin-name-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #566a7f;
+}
+
+.plugin-management-view .plugin-badge-table {
+    display: inline-block;
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.75rem;
+}
+
+.plugin-management-view .toast-placement-ex {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    min-width: 320px;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}

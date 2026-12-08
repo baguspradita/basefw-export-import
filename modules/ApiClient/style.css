@@ -1,0 +1,9 @@
+.api-client-view { color: #425466; }
+.api-client-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+.api-client-header h4 { color: #233446; font-weight: 700; margin-top: 0; }
+.api-client-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.api-key-value { font-family: Consolas, monospace; word-break: break-all; color: #233446; }
+.api-tabs { margin-top: 12px; }
+.api-client-view .jsgrid { border-radius: 8px; overflow: hidden; border-color: #e5e7eb; }
+.api-client-view .jsgrid-header-row > .jsgrid-header-cell { background: #f8fafc; color: #233446; font-weight: 700; }
+@media (max-width: 768px) { .api-client-header { align-items: flex-start; flex-direction: column; } }

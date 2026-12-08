@@ -1,0 +1,40 @@
+<div class="{{module_id_class}} api-registry-view">
+    <div class="api-registry-header">
+        <div>
+            <h4 class="mb-1">API Registry</h4>
+            <small>Daftar endpoint API yang terdaftar dari file routes setiap module.</small>
+        </div>
+        <div class="api-registry-actions">
+            <button type="button" class="btn btn-label-primary refresh-registry"><i class="bx bx-refresh"></i> Refresh</button>
+        </div>
+    </div>
+
+    <div class="api-registry-summary">
+        <div class="summary-box summary-primary"><strong class="endpoint-count">0</strong><span>Endpoint</span></div>
+        <div class="summary-box summary-success"><strong class="public-count">0</strong><span>Public</span></div>
+        <div class="summary-box summary-warning"><strong class="protected-count">0</strong><span>Protected</span></div>
+    </div>
+
+    <div class="api-registry-filter">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bx bx-search"></i></span>
+            <input type="text" class="form-control search-registry" placeholder="Cari endpoint, module, method, atau handler...">
+        </div>
+    </div>
+
+    <div class="table-responsive text-nowrap">
+        <table id="table_api_registry" class="table table-hover table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th style="width: 48px" class="text-center">No</th>
+                    <th>Endpoint</th>
+                    <th class="text-center" style="width: 140px">Akses</th>
+                    <th>Handler</th>
+                    <th>Parameter Wajib</th>
+                    <th class="text-center" style="width: 90px">Status</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>

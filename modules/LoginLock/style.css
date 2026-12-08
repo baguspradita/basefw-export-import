@@ -1,0 +1,113 @@
+.login-lock-view {
+    color: #425466;
+}
+
+.login-lock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.login-lock-header h4 {
+    color: #233446;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.login-lock-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.login-lock-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.summary-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #fff;
+}
+
+.summary-box strong {
+    display: block;
+    color: #233446;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.summary-box span {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.summary-danger strong {
+    color: #e5484d;
+}
+
+.summary-warning strong {
+    color: #f59e0b;
+}
+
+.login-lock-filter {
+    margin-bottom: 12px;
+}
+
+.login-lock-view .table-responsive {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    padding: 12px 16px 16px;
+}
+
+.login-lock-view .jsgrid {
+    border-radius: 8px;
+    overflow: hidden;
+    border-color: #e5e7eb;
+}
+
+.login-lock-view .jsgrid-header-row > .jsgrid-header-cell {
+    background: #f8fafc;
+    color: #233446;
+    font-weight: 700;
+}
+
+.attempt-count {
+    margin-top: 6px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.ua-text {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.35;
+    max-height: 34px;
+    overflow: hidden;
+}
+
+.wait-text {
+    color: #e5484d;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .login-lock-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .login-lock-summary {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+    }
+}
